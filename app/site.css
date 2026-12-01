@@ -57,6 +57,7 @@ dt { font-size: 1.17rem; font-weight: 600; }
 dd { margin: .15rem 0 0; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: clamp(1.25rem, 3vw, 2rem); }
 .contact-panel { min-width: 0; padding: clamp(1rem, 2.5vw, 1.75rem); border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+#medlemskontakt { scroll-margin-top: 7rem; }
 .contact-panel h3 { margin: 0 0 .35rem; }
 .contact-panel p { margin: 0 0 1rem; font-size: .9375rem; }
 .contact-details a { overflow-wrap: anywhere; }

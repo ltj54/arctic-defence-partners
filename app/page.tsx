@@ -27,6 +27,7 @@ const sectionIds = {
   board: "styret",
   partners: "samarbeid",
   contact: "kontakt",
+  membershipContact: "medlemskontakt",
 } as const;
 
 const links = [
@@ -75,9 +76,11 @@ const members = [
   "Universitetet i Tromsø – Norges arktiske universitet",
 ];
 
+const membershipContact = { name: "Hilde Sjurelv", phone: "+47 913 21 000", email: "hilde@sjurelv.no" };
+
 const contactPeople = [
   { name: "Kjell Giæver", phone: "+47 951 54 900", email: "kg@arcticenergy.net" },
-  { name: "Hilde Sjurelv", phone: "+47 913 21 000", email: "hilde@sjurelv.no" },
+  membershipContact,
 ];
 
 export default function Home() {
@@ -104,7 +107,7 @@ export default function Home() {
         <Image className="hero-logo" src={logo} alt="" loading="eager" />
       </section>
       <nav className="wrap quick-links" aria-label="Snarveier">
-        <a className="action" href="mailto:hilde@sjurelv.no">Bli medlem</a>
+        <a className="action" href={`#${sectionIds.membershipContact}`}>Bli medlem</a>
         <a className="action" href={`#${sectionIds.activities}`}>Våre aktiviteter</a>
         <a className="action" href={`#${sectionIds.contact}`}>Kontakt oss</a>
       </nav>
@@ -211,11 +214,16 @@ export default function Home() {
             </form>
             <div className="contact-panel contact-details">
               <h3>Kontaktpersoner</h3>
-              <p>Vil dere bli medlem? Send en e-post til <a href="mailto:hilde@sjurelv.no">Hilde Sjurelv</a>.</p>
+              <p>Vil dere bli medlem? Send en e-post til <a href={`mailto:${membershipContact.email}`}>{membershipContact.name}</a>.</p>
               <dl>
                 {contactPeople.map(({ name, phone, email }) => (
                   <div key={email}>
-                    <dt>{name}</dt>
+                    <dt
+                      id={email === membershipContact.email ? sectionIds.membershipContact : undefined}
+                      tabIndex={email === membershipContact.email ? -1 : undefined}
+                    >
+                      {name}
+                    </dt>
                     <dd className="contact-links">
                       <a href={`tel:${phone.replaceAll(" ", "")}`}>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -271,7 +279,7 @@ export default function Home() {
         <p className="footer-org">Org.nr. 938 783 942</p>
       </div>
       <nav aria-label="Bunnmeny">
-        <a href="mailto:hilde@sjurelv.no">Bli medlem</a>
+        <a href={`#${sectionIds.membershipContact}`}>Bli medlem</a>
         <a href={`#${sectionIds.partners}`}>Samarbeid</a>
         <a href={`#${sectionIds.contact}`}>Kontakt oss</a>
         <Link href="/personvern/">Personvern</Link>
