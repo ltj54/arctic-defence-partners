@@ -35,9 +35,12 @@ Ikke commit eller push senere endringer uten uttrykkelig bestilling.
 
 Kravspesifikasjon, avtaleutkast og eventuelle private underlag i `.internt/` er
 lokale og ignoreres av Git. Domene, permanent hosting, endelig logo og utvidet
-innhold er ikke del av denne offentlige skissen. Kontaktskjemaet vises som
-forhåndsvisning med innsending deaktivert.
+innhold er ikke del av denne offentlige skissen. Kontaktsiden viser e-post og
+telefon som kontaktveier. Skjemaet vises som forhåndsvisning med innsending
+deaktivert. Personvernerklæringen ligger på `/personvern/`.
 
-Etter avtalt aktivering bygges siden med `ADP_ENABLE_CONTACT_FORM=true` i
-miljøet til `npm run build`. Første testinnsending fra den avtalte nettsiden
-utløser en bekreftelsesmail fra FormSubmit til `kg@arcticenergy.net`.
+Før aktivering av kontaktskjemaet må ADP avklare databehandleravtale,
+underleverandører og eventuelle overføringer utenfor EØS, og oppdatere
+personvernerklæringen. Etter avtalt aktivering bygges siden med
+`ADP_ENABLE_CONTACT_FORM=true` i miljøet til `npm run build`. Første
+testinnsending utløser en bekreftelsesmail fra FormSubmit til `kg@arcticenergy.net`.

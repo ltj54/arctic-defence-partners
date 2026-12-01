@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import CopyEmailButton from "./copy-email-button";
 import logo from "./arctic-defence-partners-logo.png";
 import harbor from "./finnmark-havn.webp";
 import SiteMenu from "./site-menu";
@@ -35,11 +37,26 @@ const links = [
 ];
 
 const activities = [
-  "En samlet nordnorsk leverandørplattform",
-  "Industrielle partnerskap og konsortier",
-  "Innovasjon, teknologi og pilotprosjekter",
-  "Nordnorske møteplasser og koordinering",
-  "Bred forankring i hele landsdelen",
+  {
+    title: "Én samlet leverandørkraft i nord",
+    description: "Vi samler nordnorske bedrifter og kompetansemiljøer for å styrke deres posisjon i forsvarsmarkedet.",
+  },
+  {
+    title: "Partnerskap som gir kontrakter",
+    description: "Vi kobler bedrifter, bygger konsortier og utvikler industrielle samarbeid som åpner for større forsvarsleveranser.",
+  },
+  {
+    title: "Innovasjon fra behov til løsning",
+    description: "Vi kobler Forsvarets behov med nordnorsk teknologi og kompetanse gjennom utvikling, testing og pilotprosjekter.",
+  },
+  {
+    title: "Møteplasser som skaper muligheter",
+    description: "Vi etablerer arenaer der Forsvaret, industrien og kunnskapsmiljøene møtes for å utvikle konkrete samarbeid.",
+  },
+  {
+    title: "Hele Nord-Norge med på laget",
+    description: "Vi mobiliserer aktører på tvers av Troms, Finnmark og Nordland for å sikre bred deltakelse og regional verdiskaping.",
+  },
 ];
 
 const members = [
@@ -56,6 +73,11 @@ const members = [
   "Rapp Bomek AS",
   "Tromsø havn KF",
   "Universitetet i Tromsø – Norges arktiske universitet",
+];
+
+const contactPeople = [
+  { name: "Kjell Giæver", phone: "+47 951 54 900", email: "kg@arcticenergy.net" },
+  { name: "Hilde Sjurelv", phone: "+47 913 21 000", email: "hilde@sjurelv.no" },
 ];
 
 export default function Home() {
@@ -75,8 +97,9 @@ export default function Home() {
       <section className="wrap hero" aria-labelledby="main-title">
         <Image className="hero-image" src={harbor} alt="" fill loading="eager" fetchPriority="high" />
         <div className="hero-copy">
-          <h1 id="main-title">Forsvarsleveranser <span>fra nord</span></h1>
-          <p>Nord-Norge står midt i det største forsvars- og beredskapsløftet i moderne tid. Arctic Defence Partners samler nordnorske leverandører for å bidra til flere forsvarsleveranser fra nord.</p>
+          <h1 id="main-title">Fra strategisk landsdel <span>til industriell kraft.</span></h1>
+          <p>Nord-Norge står midt i en historisk forsvars- og beredskapssatsing. Arctic Defence Partners kobler næringsliv, industri, teknologi og kompetanse med forsvarssektorens behov.</p>
+          <p>Vårt mål er å omsette landsdelens strategiske betydning til nye kontrakter, investeringer og arbeidsplasser i nord.</p>
         </div>
         <Image className="hero-logo" src={logo} alt="" loading="eager" />
       </section>
@@ -85,25 +108,33 @@ export default function Home() {
         <a className="action" href={`#${sectionIds.activities}`}>Våre aktiviteter</a>
         <a className="action" href={`#${sectionIds.contact}`}>Kontakt oss</a>
       </nav>
-      <div className="wrap overview">
-        <section id={sectionIds.network} className="overview-panel" tabIndex={-1}>
-          <h2>Nettverket</h2>
-          <p>Arctic Defence Partners er en ideell forening med styre, medlemmer og stiftere. Nettverket skal samarbeide med næringslivet, Forsvaret, samfunnsaktører og andre som har forsvar og beredskap som marked eller interessefelt.</p>
-          <p>Sammen med leverandørindustrien, Forsvaret og Forsvarets hovedleverandører skal nettverket legge til rette for størst mulige nordnorske ringvirkninger fra forsvarsleveranser og forsvarsaktiviteter i nord.</p>
-        </section>
-        <section id={sectionIds.activities} className="overview-panel" tabIndex={-1}>
+      <section id={sectionIds.network} className="wrap body-section split" tabIndex={-1}>
+        <h2>Nettverket</h2>
+        <div>
+          <p>Arctic Defence Partners samler kreftene som skal skape større industriell verdiskaping i nord.</p>
+          <p>ADP er en ideell medlemsforening som kobler nordnorsk næringsliv, forsvarsindustrien, Forsvaret og sentrale samfunnsaktører.</p>
+          <p>Gjennom strategisk samarbeid skal nettverket styrke nordnorske bedrifters posisjon i forsvarsmarkedet. Vi skal bidra til at økte forsvarsinvesteringer gir flere kontrakter, etableringer og arbeidsplasser i landsdelen.</p>
+        </div>
+      </section>
+      <section id={sectionIds.activities} className="topics" tabIndex={-1}>
+        <div className="wrap body-section">
           <h2>Våre aktiviteter</h2>
           <ul className="activities">
-            {activities.map((activity) => <li key={activity}>{activity}</li>)}
+            {activities.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
           </ul>
-        </section>
-        <section id={sectionIds.members} className="overview-panel" tabIndex={-1}>
-          <h2>Medlemmer</h2>
-          <ul className="details-list">
-            {members.map((member) => <li key={member}>{member}</li>)}
-          </ul>
-        </section>
-      </div>
+        </div>
+      </section>
+      <section id={sectionIds.members} className="wrap body-section split" tabIndex={-1}>
+        <h2>Medlemmer</h2>
+        <ul className="details-list member-list">
+          {members.map((member) => <li key={member}>{member}</li>)}
+        </ul>
+      </section>
       <section id={sectionIds.board} className="topics" tabIndex={-1}>
         <div className="wrap body-section split">
           <h2>Styret</h2>
@@ -159,7 +190,7 @@ export default function Home() {
               <p id="contact-form-note">
                 {contactFormEnabled
                   ? "Meldingen sendes via FormSubmit. Unngå å oppgi sensitive opplysninger."
-                  : "Du kan prøve feltene her. Bruk kontaktinformasjonen på siden for å sende en henvendelse."}
+                  : "Skjemaet er en forhåndsvisning. Bruk e-post for å sende en henvendelse."}
               </p>
               <fieldset aria-labelledby="contact-form-title">
                 {contactFormEnabled && <input type="hidden" name="_subject" value="Henvendelse til Arctic Defence Partners" />}
@@ -179,17 +210,37 @@ export default function Home() {
               </fieldset>
             </form>
             <div className="contact-panel contact-details">
-              <h3>Kontaktinformasjon</h3>
+              <h3>Kontaktpersoner</h3>
               <p>Vil dere bli medlem? Send en e-post til <a href="mailto:hilde@sjurelv.no">Hilde Sjurelv</a>.</p>
               <dl>
-                <div>
-                  <dt>Kjell Giæver</dt>
-                  <dd><a href="tel:+4795154900">+47 951 54 900</a><br /><a href="mailto:kg@arcticenergy.net">kg@arcticenergy.net</a></dd>
-                </div>
-                <div>
-                  <dt>Hilde Sjurelv</dt>
-                  <dd><a href="tel:+4791321000">+47 913 21 000</a><br /><a href="mailto:hilde@sjurelv.no">hilde@sjurelv.no</a></dd>
-                </div>
+                {contactPeople.map(({ name, phone, email }) => (
+                  <div key={email}>
+                    <dt>{name}</dt>
+                    <dd className="contact-links">
+                      <a href={`tel:${phone.replaceAll(" ", "")}`}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path d="M5 3h3l2 5-2.5 2a15 15 0 0 0 6.5 6.5l2-2.5 5 2v3a2 2 0 0 1-2 2C10.2 21 3 13.8 3 5a2 2 0 0 1 2-2Z" />
+                        </svg>
+                        <span>{phone}</span>
+                      </a>
+                      <span className="contact-email">
+                        <a href={`mailto:${email}`}>
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m4 7 8 6 8-6" />
+                          </svg>
+                          <span>{email}</span>
+                        </a>
+                        <CopyEmailButton email={email} name={name} />
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="contact-panel contact-details">
+              <h3>Adresser</h3>
+              <dl>
                 <div>
                   <dt>Besøk oss</dt>
                   <dd>
@@ -223,6 +274,7 @@ export default function Home() {
         <a href="mailto:hilde@sjurelv.no">Bli medlem</a>
         <a href={`#${sectionIds.partners}`}>Samarbeid</a>
         <a href={`#${sectionIds.contact}`}>Kontakt oss</a>
+        <Link href="/personvern/">Personvern</Link>
       </nav>
     </div></footer>
   </>;
