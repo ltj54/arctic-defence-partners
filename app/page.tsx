@@ -60,6 +60,29 @@ const activities = [
   },
 ];
 
+const membershipBenefits = [
+  {
+    title: "Nå nye markeder",
+    description: "Få en inngang til norsk og internasjonal forsvarsindustri.",
+  },
+  {
+    title: "Finn nye oppdrag og partnere",
+    description: "Utforsk muligheter for oppdrag, partnerskap og etableringer.",
+  },
+  {
+    title: "Møt relevante aktører",
+    description: "Få tilgang til møteplasser, bransjeaktører og beslutningstakere.",
+  },
+  {
+    title: "Koble kompetanse",
+    description: "Samarbeid på tvers av næringsliv, forsvar, beredskap og forskning.",
+  },
+  {
+    title: "Få en sterkere stemme",
+    description: "Vær med på å forme satsingen på forsvar og beredskap i nord.",
+  },
+];
+
 const members = [
   "Arctic Energy Partners",
   "Asko Nord AS",
@@ -132,6 +155,26 @@ export default function Home() {
           </ul>
         </div>
       </section>
+      <section className="wrap body-section membership" aria-labelledby="membership-title">
+        <div className="split">
+          <h2 id="membership-title">Fem grunner til å bli medlem</h2>
+          <ol className="membership-benefits">
+            {membershipBenefits.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="membership-invitation">
+          <p>
+            <strong>Bli med i Arctic Defence Partners.</strong>
+            <span>Sammen skaper vi større verdier i nord.</span>
+          </p>
+          <a className="action" href={`#${sectionIds.membershipContact}`}>Bli medlem</a>
+        </div>
+      </section>
       <section id={sectionIds.members} className="wrap body-section split" tabIndex={-1}>
         <h2>Medlemmer</h2>
         <ul className="details-list member-list">
@@ -158,21 +201,22 @@ export default function Home() {
         </div>
       </section>
       <section id={sectionIds.partners} className="wrap body-section split" tabIndex={-1}>
-        <h2>Samarbeid</h2>
+        <h2>Industrielle partnerskap</h2>
         <div>
-          <p>Arctic Defence Partners samarbeider med søsternettverket <a href="https://www.arcticenergy.net/arctic-energy-partners">Arctic Energy Partners</a>. Denne modellen har bidratt til leverandøretableringer.</p>
+          <p>Arctic Defence Partners (ADP) bygger industrielle partnerskap som kobler nordnorsk kompetanse og produksjonskapasitet med nasjonal og internasjonal forsvarsindustri. Gjennom samarbeid med etablerte industriaktører skal vi styrke nordnorske bedrifters posisjon i forsvars- og beredskapsmarkedet.</p>
+          <h3>Våre samarbeidspartnere</h3>
           <dl>
             <div>
-              <dt>KUPA AS</dt>
-              <dd>KUPA jobber for økt konkurransekraft og industriutvikling i Nord-Norge. Forsvarsinkubatoren gir bedrifter tilgang til kompetanse, verktøy og nettverk for å møte forsvarssektorens krav og behov. Programmer som IndustriX gir støtte til internasjonalisering og markedsutvikling. KUPA har kontorer i Narvik, Harstad og Tromsø.</dd>
+              <dt><a href="https://arcticenergy.net/Nyheter/energistemmen-i-nord-norge">Arctic Energy Partners</a></dt>
+              <dd>Arctic Defence Partners samarbeider med søsternettverket Arctic Energy Partners. Nettverkets etablerte modell har bidratt til leverandøretableringer, industrielle samarbeid og økt verdiskaping i Nord-Norge.</dd>
             </div>
             <div>
-              <dt>KPB</dt>
-              <dd>KPB bistår norske selskaper med analyser som kombinerer aktuelle data med regional og lokal kunnskap. KPB holder til i Bodø.</dd>
+              <dt><a href="https://www.rappbomek.com/">Rapp Bomek</a></dt>
+              <dd>Rapp Bomek er en nordnorsk industribedrift med internasjonal virksomhet innen sikkerhets- og beskyttelsesløsninger. Selskapet utvikler og produserer sertifiserte løsninger for blant annet forsvar, kritisk infrastruktur, energi og maritim sektor.</dd>
             </div>
             <div>
-              <dt>Norinnova</dt>
-              <dd>Norinnova jobber med kommersialisering av forskning og kobler forskere, oppstartsmiljøer, bedrifter og kommersielle aktører. Norinnova holder til i Tromsø.</dd>
+              <dt><a href="https://www.momek.no/">MOMEK Group</a></dt>
+              <dd>MOMEK er et nordnorsk industrikonsern med hovedkontor i Mo i Rana og virksomhet innen mekanisk produksjon, engineering, vedlikehold og industrielle tjenester. Konsernet leverer til blant annet forsvarsindustrien, energisektoren og prosessindustrien.</dd>
             </div>
           </dl>
         </div>
@@ -280,7 +324,7 @@ export default function Home() {
       </div>
       <nav aria-label="Bunnmeny">
         <a href={`#${sectionIds.membershipContact}`}>Bli medlem</a>
-        <a href={`#${sectionIds.partners}`}>Samarbeid</a>
+        <a href={`#${sectionIds.partners}`}>Industrielle partnerskap</a>
         <a href={`#${sectionIds.contact}`}>Kontakt oss</a>
         <Link href="/personvern/">Personvern</Link>
       </nav>
