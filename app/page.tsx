@@ -109,7 +109,7 @@ const boardMembers = [
   { name: "Kjell Giæver", description: "Styreleder · Arctic Energy Partners", portrait: kjellPortrait },
   { name: "Kurt Kristoffersen", description: "Rapp Bomek", portrait: kurtPortrait },
   { name: "Fredrik Holtet Lien", description: "Polarconsult", portrait: fredrikPortrait },
-  { name: "Merete Kristiansen", description: "Akvaplan Niva", portrait: meretePortrait },
+  { name: "Merete Kristiansen", description: "Kristiansen & Co", portrait: meretePortrait },
   { name: "Grete Ovanger", description: "ASKO Nord", portrait: gretePortrait },
 ];
 
