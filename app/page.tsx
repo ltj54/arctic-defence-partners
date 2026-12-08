@@ -2,7 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import CopyEmailButton from "./copy-email-button";
 import logo from "./arctic-defence-partners-logo.png";
+import fredrikPortrait from "./board/fredrik-holtet-lien.webp";
+import gretePortrait from "./board/grete-ovanger.webp";
+import kjellPortrait from "./board/kjell-giaever.webp";
+import kurtPortrait from "./board/kurt-kristoffersen.webp";
+import meretePortrait from "./board/merete-kristiansen.webp";
 import harbor from "./finnmark-havn.webp";
+import hildePortrait from "./hilde-sjurelv.webp";
 import SiteMenu from "./site-menu";
 
 const visitMapImage = `https://wms.geonorge.no/skwms1/wms.topo?${new URLSearchParams({
@@ -99,10 +105,30 @@ const members = [
   "Universitetet i Tromsø – Norges arktiske universitet",
 ];
 
-const membershipContact = { name: "Hilde Sjurelv", phone: "+47 913 21 000", email: "hilde@sjurelv.no" };
+const boardMembers = [
+  { name: "Kjell Giæver", description: "Styreleder · Arctic Energy Partners", portrait: kjellPortrait },
+  { name: "Kurt Kristoffersen", description: "Rapp Bomek", portrait: kurtPortrait },
+  { name: "Fredrik Holtet Lien", description: "Polarconsult", portrait: fredrikPortrait },
+  { name: "Merete Kristiansen", description: "Akvaplan Niva", portrait: meretePortrait },
+  { name: "Grete Ovanger", description: "ASKO Nord", portrait: gretePortrait },
+];
+
+const membershipContact = {
+  name: "Hilde Sjurelv",
+  phone: "+47 913 21 000",
+  email: "hilde@sjurelv.no",
+  portrait: hildePortrait,
+  portraitCloseUp: false,
+};
 
 const contactPeople = [
-  { name: "Kjell Giæver", phone: "+47 951 54 900", email: "kg@arcticenergy.net" },
+  {
+    name: "Kjell Giæver",
+    phone: "+47 951 54 900",
+    email: "kg@arcticenergy.net",
+    portrait: kjellPortrait,
+    portraitCloseUp: true,
+  },
   membershipContact,
 ];
 
@@ -182,22 +208,22 @@ export default function Home() {
         </ul>
       </section>
       <section id={sectionIds.board} className="topics" tabIndex={-1}>
-        <div className="wrap body-section split">
+        <div className="wrap body-section">
           <h2>Styret</h2>
-          <div>
-            <ul className="details-list">
-              <li>Kjell Giæver, styreleder – Arctic Energy Partners</li>
-              <li>Kurt Kristoffersen – Rapp Bomek</li>
-              <li>Fredrik Holtet Lien – Polarconsult</li>
-              <li>Merete Kristiansen – Akvaplan Niva</li>
-              <li>Grete Ovanger – ASKO Nord</li>
-            </ul>
-            <h3>Varamedlemmer</h3>
-            <ul className="details-list">
-              <li>Bente Haug – UiT Alta</li>
-              <li>Reidar Schille – Heatworks</li>
-            </ul>
-          </div>
+          <ul className="board-members">
+            {boardMembers.map(({ name, description, portrait }) => (
+              <li key={name}>
+                <Image src={portrait} alt="" className="board-portrait" />
+                <strong>{name}</strong>
+                <span>{description}</span>
+              </li>
+            ))}
+          </ul>
+          <h3>Varamedlemmer</h3>
+          <ul className="details-list">
+            <li>Bente Haug – UiT Alta</li>
+            <li>Reidar Schille – Heatworks</li>
+          </ul>
         </div>
       </section>
       <section id={sectionIds.partners} className="wrap body-section split" tabIndex={-1}>
@@ -260,34 +286,43 @@ export default function Home() {
               <h3>Kontaktpersoner</h3>
               <p>Vil dere bli medlem? Send en e-post til <a href={`mailto:${membershipContact.email}`}>{membershipContact.name}</a>.</p>
               <dl>
-                {contactPeople.map(({ name, phone, email }) => (
-                  <div key={email}>
-                    <dt
-                      id={email === membershipContact.email ? sectionIds.membershipContact : undefined}
-                      tabIndex={email === membershipContact.email ? -1 : undefined}
-                    >
-                      {name}
-                    </dt>
-                    <dd className="contact-links">
-                      <a href={`tel:${phone.replaceAll(" ", "")}`}>
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                          <path d="M5 3h3l2 5-2.5 2a15 15 0 0 0 6.5 6.5l2-2.5 5 2v3a2 2 0 0 1-2 2C10.2 21 3 13.8 3 5a2 2 0 0 1 2-2Z" />
-                        </svg>
-                        <span>{phone}</span>
-                      </a>
-                      <span className="contact-email">
-                        <a href={`mailto:${email}`}>
-                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <rect x="3" y="5" width="18" height="14" rx="2" />
-                            <path d="m4 7 8 6 8-6" />
-                          </svg>
-                          <span>{email}</span>
-                        </a>
-                        <CopyEmailButton email={email} name={name} />
-                      </span>
-                    </dd>
-                  </div>
-                ))}
+                {contactPeople.map(({ name, phone, email, portrait, portraitCloseUp }) => {
+                  const isMembershipContact = email === membershipContact.email;
+
+                  return (
+                    <div key={email}>
+                      <dt
+                        id={isMembershipContact ? sectionIds.membershipContact : undefined}
+                        tabIndex={isMembershipContact ? -1 : undefined}
+                      >
+                        {name}
+                      </dt>
+                      <dd className="contact-person">
+                        <span className={portraitCloseUp ? "contact-portrait contact-portrait-close-up" : "contact-portrait"}>
+                          <Image src={portrait} alt="" />
+                        </span>
+                        <span className="contact-links">
+                          <a href={`tel:${phone.replaceAll(" ", "")}`}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path d="M5 3h3l2 5-2.5 2a15 15 0 0 0 6.5 6.5l2-2.5 5 2v3a2 2 0 0 1-2 2C10.2 21 3 13.8 3 5a2 2 0 0 1 2-2Z" />
+                            </svg>
+                            <span>{phone}</span>
+                          </a>
+                          <span className="contact-email">
+                            <a href={`mailto:${email}`}>
+                              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m4 7 8 6 8-6" />
+                              </svg>
+                              <span>{email}</span>
+                            </a>
+                            <CopyEmailButton email={email} name={name} />
+                          </span>
+                        </span>
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             </div>
             <div className="contact-panel contact-details">

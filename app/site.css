@@ -60,7 +60,13 @@ h2, h3 { font-weight: 600; }
 .details-list li { padding-block: .25rem; }
 .member-list { columns: 2; column-gap: 2rem; }
 .member-list li { break-inside: avoid; }
-.details-list + h3 { margin: 1.25rem 0 .25rem; }
+.board-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem; margin: clamp(1.25rem, 3vw, 2rem) 0; padding: 0; list-style: disc; }
+.board-members li { padding: 1rem; border: 1px solid var(--line); border-radius: .35rem; background: #fff; }
+.board-members li::marker { color: transparent; }
+.board-portrait { display: block; width: 100px; height: 100px; margin-bottom: .65rem; border-radius: 50%; object-fit: cover; object-position: center 35%; }
+.board-members strong { display: block; font-weight: 600; line-height: 1.3; }
+.board-members span { display: block; margin-top: .2rem; font-size: .9375rem; }
+.board-members + h3 { margin: 0 0 .25rem; }
 dl { margin: 0; }
 dl div { border-top: 1px solid var(--line); padding: .85rem 0 .95rem; }
 dl div:last-child { border-bottom: 1px solid var(--line); }
@@ -73,7 +79,11 @@ dd { margin: .15rem 0 0; }
 .contact-panel p { margin: 0 0 1rem; font-size: .9375rem; }
 .contact-details a { overflow-wrap: anywhere; }
 .contact-details dl div:last-child { border-bottom: 0; padding-bottom: 0; }
-.contact-links { display: grid; gap: .15rem; }
+.contact-person { display: flex; align-items: center; gap: .65rem; }
+.contact-portrait { flex: none; width: clamp(3rem, 7vw, 4.5rem); aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.contact-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.contact-portrait-close-up img { transform: scale(2); transform-origin: 54% 20%; }
+.contact-links { display: grid; gap: .15rem; min-width: 0; }
 .contact-links a { display: flex; align-items: baseline; gap: .45rem; width: fit-content; max-width: 100%; }
 .contact-links svg { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .contact-links a svg { position: relative; top: .12em; }
