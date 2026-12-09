@@ -20,11 +20,13 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .site-menu nav a + a { border-top: 1px solid #36515b; }
 .site-menu nav a:hover { color: var(--accent); text-decoration: underline; }
 main, section { scroll-margin-top: 7rem; }
-.hero { position: relative; isolation: isolate; min-height: clamp(31rem, 58vw, 49rem); padding: clamp(2rem, 6.2vw, 6.25rem); padding-block-end: 7rem; overflow: hidden; background: var(--ink); color: #fff; }
+.hero { --hero-gutter: clamp(2rem, 6.2vw, 6.25rem); position: relative; isolation: isolate; min-height: clamp(31rem, 58vw, 49rem); padding: var(--hero-gutter); padding-block-end: 7rem; overflow: hidden; background: var(--ink); color: #fff; }
+.hero-art { position: absolute; inset: 0; }
 .hero-image { object-fit: cover; object-position: center 64%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #06131ba8, transparent 23%), linear-gradient(105deg, #0719298c, #07192980 58%, transparent 80%); }
 .hero-copy { position: relative; z-index: 1; }
 .hero-logo { position: absolute; z-index: 1; inset-inline-end: clamp(.5rem, 2vw, 1.5rem); inset-block-end: .65rem; width: clamp(10rem, 25vw, 22rem); height: auto; mix-blend-mode: screen; pointer-events: none; }
+.hero-credit { position: absolute; z-index: 1; inset-inline-start: 1.25rem; inset-block-end: .7rem; padding: .1rem .35rem; background: var(--ink); color: #fff; font-size: .72rem; }
 .hero h1 { font-size: clamp(2.45rem, 5.5vw, 5.25rem); line-height: 1.03; font-weight: 600; letter-spacing: -.045em; margin: 0 0 1.35rem; overflow-wrap: anywhere; }
 .hero h1 span { display: block; color: var(--accent); }
 .hero-copy > p { max-width: 52ch; color: #f2f5f6; font-size: clamp(1rem, 1.46vw, 1.2rem); margin: 0; }
@@ -58,8 +60,16 @@ h2, h3 { font-weight: 600; }
 .membership-invitation .action:focus-visible { outline-color: #fff; }
 .details-list { margin: 0; padding-inline-start: 1.25rem; }
 .details-list li { padding-block: .25rem; }
-.member-list { columns: 2; column-gap: 2rem; }
-.member-list li { break-inside: avoid; }
+.members-link { justify-self: start; width: fit-content; }
+.member-directory h1 { margin: .75rem 0 1.75rem; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; font-weight: 600; }
+.member-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: disc; }
+.member-cards li { border: 1px solid var(--line); border-block-start: .2rem solid var(--accent); border-radius: .35rem; background: #fff; }
+.member-cards li::marker { color: transparent; }
+.member-cards a { display: block; height: 100%; padding: .85rem 1rem; }
+.member-cards a:hover { background: var(--pale); }
+.member-logo { display: grid; place-items: center; height: 4rem; padding: .45rem .65rem; border-radius: .25rem; }
+.member-logo-dark { background: var(--ink); }
+.member-logo img { display: block; width: 100%; height: 100%; min-height: 0; max-width: 11rem; object-fit: contain; }
 .board-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem; margin: clamp(1.25rem, 3vw, 2rem) 0; padding: 0; list-style: disc; }
 .board-members li { padding: 1rem; border: 1px solid var(--line); border-radius: .35rem; background: #fff; }
 .board-members li::marker { color: transparent; }
@@ -124,15 +134,16 @@ dd { margin: .15rem 0 0; }
 }
 @media (max-width: 48rem) {
   .wrap { width: calc(100% - 2rem); }
-  .hero-image { object-position: right 64%; }
-  .hero::after { background: linear-gradient(to top, #06131ba8, transparent 23%), linear-gradient(180deg, #061827d9, #071b2bad 58%, transparent 94%); }
+  .hero { padding-block-end: 5.5rem; }
+  .hero-art { position: relative; aspect-ratio: 2; margin: 1.5rem calc(-1 * var(--hero-gutter)) 0; }
+  .hero::after { content: none; }
   .split, .contact-grid, .activities { grid-template-columns: minmax(0, 1fr); }
   .contact-form { grid-row: auto; }
 }
 @media (max-width: 38rem) {
   .wordmark { width: 11rem; }
-  .hero { min-height: 29rem; padding: 2rem 1.25rem 8rem; }
+  .hero { --hero-gutter: 1.25rem; min-height: 29rem; padding-block-start: 2rem; }
   .hero h1 { font-size: clamp(1.9rem, 7.1vw, 3.4rem); }
   .quick-links { grid-template-columns: minmax(0, 1fr); }
-  .member-list { columns: auto; }
+  .hero-credit { inset-block-end: .4rem; inset-inline-start: .6rem; max-width: 5.5rem; line-height: 1.2; }
 }

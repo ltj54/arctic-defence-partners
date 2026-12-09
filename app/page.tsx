@@ -7,8 +7,8 @@ import gretePortrait from "./board/grete-ovanger.webp";
 import kjellPortrait from "./board/kjell-giaever.webp";
 import kurtPortrait from "./board/kurt-kristoffersen.webp";
 import meretePortrait from "./board/merete-kristiansen.webp";
-import harbor from "./finnmark-havn.webp";
 import hildePortrait from "./hilde-sjurelv.webp";
+import industry from "./nordnorsk-industriverksted.webp";
 import SiteMenu from "./site-menu";
 
 const visitMapImage = `https://wms.geonorge.no/skwms1/wms.topo?${new URLSearchParams({
@@ -39,7 +39,7 @@ const sectionIds = {
 const links = [
   { href: `#${sectionIds.network}`, label: "Nettverket" },
   { href: `#${sectionIds.activities}`, label: "Aktiviteter" },
-  { href: `#${sectionIds.members}`, label: "Medlemmer" },
+  { href: "/medlemmer/", label: "Medlemmer" },
   { href: `#${sectionIds.contact}`, label: "Kontakt" },
 ];
 
@@ -89,22 +89,6 @@ const membershipBenefits = [
   },
 ];
 
-const members = [
-  "Arctic Energy Partners",
-  "Asko Nord AS",
-  "Barel AS",
-  "Finnmark fylkeskommune",
-  "Handelshøgskolen ved Nord universitet",
-  "Heatwork AS",
-  "LO Nord-Norge",
-  "NHO Arktis",
-  "Momek AS",
-  "Polarkonsult AS",
-  "Rapp Bomek AS",
-  "Tromsø havn KF",
-  "Universitetet i Tromsø – Norges arktiske universitet",
-];
-
 const boardMembers = [
   { name: "Kjell Giæver", description: "Styreleder · Arctic Energy Partners", portrait: kjellPortrait },
   { name: "Kurt Kristoffersen", description: "Rapp Bomek", portrait: kurtPortrait },
@@ -147,13 +131,16 @@ export default function Home() {
     </header>
     <main id={sectionIds.main} tabIndex={-1}>
       <section className="wrap hero" aria-labelledby="main-title">
-        <Image className="hero-image" src={harbor} alt="" fill loading="eager" fetchPriority="high" />
         <div className="hero-copy">
           <h1 id="main-title">Fra strategisk landsdel <span>til industriell kraft.</span></h1>
-          <p>Nord-Norge står midt i en historisk forsvars- og beredskapssatsing. Arctic Defence Partners kobler næringsliv, industri, teknologi og kompetanse med forsvarssektorens behov.</p>
-          <p>Vårt mål er å omsette landsdelens strategiske betydning til nye kontrakter, investeringer og arbeidsplasser i nord.</p>
+          <p>Nord-Norge er et av Norges viktigste strategiske områder. Virksomhetene i nord kan og vil ta et nasjonalt ansvar for sikkerhet og beredskap.</p>
+          <p>Arctic Defence Partners kobler nordnorsk industri, teknologi og kompetanse med forsvarssektorens behov. Målet er flere kontrakter, investeringer og arbeidsplasser i nord.</p>
+        </div>
+        <div className="hero-art">
+          <Image className="hero-image" src={industry} alt="" fill loading="eager" fetchPriority="high" />
         </div>
         <Image className="hero-logo" src={logo} alt="" loading="eager" />
+        <span className="hero-credit">KI-generert illustrasjon</span>
       </section>
       <nav className="wrap quick-links" aria-label="Snarveier">
         <a className="action" href={`#${sectionIds.membershipContact}`}>Bli medlem</a>
@@ -203,9 +190,7 @@ export default function Home() {
       </section>
       <section id={sectionIds.members} className="wrap body-section split" tabIndex={-1}>
         <h2>Medlemmer</h2>
-        <ul className="details-list member-list">
-          {members.map((member) => <li key={member}>{member}</li>)}
-        </ul>
+        <Link className="action members-link" href="/medlemmer/">Se medlemsoversikten</Link>
       </section>
       <section id={sectionIds.board} className="topics" tabIndex={-1}>
         <div className="wrap body-section">
