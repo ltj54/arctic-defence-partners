@@ -69,9 +69,24 @@ const partners = [
     logo: momekLogo,
     description: "MOMEK er et nordnorsk industrikonsern med hovedkontor i Mo i Rana og virksomhet innen mekanisk produksjon, engineering, vedlikehold og industrielle tjenester. Konsernet leverer til blant annet forsvarsindustrien, energisektoren og prosessindustrien.",
   },
-  { name: "Barel", href: "https://www.barel.no/", logo: barelLogo },
-  { name: "Helgeland Plast", href: "https://www.akvagroup.no/helgelandsplast/hjem/", logo: helgelandPlastLogo },
-  { name: "HeatWork", href: "https://heatwork.com/om-oss/", logo: heatworkLogo },
+  {
+    name: "Barel",
+    href: "https://www.barel.no/",
+    logo: barelLogo,
+    description: "Barel utvikler og produserer elektronikk til belysning i Kirkenes. Selskapet lager blant annet lysmoduler og strømforsyninger, og produserer interiørbelysning til fly på oppdrag for kunder.",
+  },
+  {
+    name: "Helgeland Plast",
+    href: "https://www.akvagroup.no/helgelandsplast/hjem/",
+    logo: helgelandPlastLogo,
+    description: "Helgeland Plast er en del av AKVA group og produserer rør, rørdeler og andre produkter i polyetylen (PE) i Mo i Rana. Selskapet står også bak Polarcirkel-båtene og Polarcirkel-merdene.",
+  },
+  {
+    name: "HeatWork",
+    href: "https://heatwork.com/om-oss/",
+    logo: heatworkLogo,
+    description: "HeatWork utvikler og produserer mobile, væskebårne varmeløsninger i Narvik. Løsningene brukes blant annet til teletining, betongherding, byggvarme og beredskap.",
+  },
 ];
 
 const activities = [
