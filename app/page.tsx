@@ -7,7 +7,13 @@ import gretePortrait from "./board/grete-ovanger.webp";
 import kjellPortrait from "./board/kjell-giaever.webp";
 import kurtPortrait from "./board/kurt-kristoffersen.webp";
 import meretePortrait from "./board/merete-kristiansen.webp";
+import helgelandPlastLogo from "./helgeland-plast.webp";
 import hildePortrait from "./hilde-sjurelv.webp";
+import arcticEnergyLogo from "./medlemmer/logoer/arctic-energy-partners.webp";
+import barelLogo from "./medlemmer/logoer/barel.webp";
+import heatworkLogo from "./medlemmer/logoer/heatwork.webp";
+import momekLogo from "./medlemmer/logoer/momek.webp";
+import rappBomekLogo from "./medlemmer/logoer/rapp-bomek.webp";
 import industry from "./nordnorsk-industriverksted.webp";
 import SiteMenu from "./site-menu";
 
@@ -41,6 +47,31 @@ const links = [
   { href: `#${sectionIds.activities}`, label: "Aktiviteter" },
   { href: "/medlemmer/", label: "Medlemmer" },
   { href: `#${sectionIds.contact}`, label: "Kontakt" },
+];
+
+const partners = [
+  {
+    name: "Arctic Energy Partners",
+    href: "https://arcticenergy.net/Nyheter/energistemmen-i-nord-norge",
+    logo: arcticEnergyLogo,
+    description: "Arctic Defence Partners samarbeider med søsternettverket Arctic Energy Partners. Nettverkets etablerte modell har bidratt til leverandøretableringer, industrielle samarbeid og økt verdiskaping i Nord-Norge.",
+  },
+  {
+    name: "Rapp Bomek",
+    href: "https://www.rappbomek.com/",
+    logo: rappBomekLogo,
+    darkBackground: true,
+    description: "Rapp Bomek er en nordnorsk industribedrift med internasjonal virksomhet innen sikkerhets- og beskyttelsesløsninger. Selskapet utvikler og produserer sertifiserte løsninger for blant annet forsvar, kritisk infrastruktur, energi og maritim sektor.",
+  },
+  {
+    name: "MOMEK Group",
+    href: "https://www.momek.no/",
+    logo: momekLogo,
+    description: "MOMEK er et nordnorsk industrikonsern med hovedkontor i Mo i Rana og virksomhet innen mekanisk produksjon, engineering, vedlikehold og industrielle tjenester. Konsernet leverer til blant annet forsvarsindustrien, energisektoren og prosessindustrien.",
+  },
+  { name: "Barel", href: "https://www.barel.no/", logo: barelLogo },
+  { name: "Helgeland Plast", href: "https://www.akvagroup.no/helgelandsplast/hjem/", logo: helgelandPlastLogo },
+  { name: "HeatWork", href: "https://heatwork.com/om-oss/", logo: heatworkLogo },
 ];
 
 const activities = [
@@ -215,21 +246,21 @@ export default function Home() {
         <h2>Industrielle partnerskap</h2>
         <div>
           <p>Arctic Defence Partners (ADP) bygger industrielle partnerskap som kobler nordnorsk kompetanse og produksjonskapasitet med nasjonal og internasjonal forsvarsindustri. Gjennom samarbeid med etablerte industriaktører skal vi styrke nordnorske bedrifters posisjon i forsvars- og beredskapsmarkedet.</p>
+          <p>I tillegg til medlemskap har Arctic Defence Partners en sterk industriell forankring gjennom partnerskap med ledende industribedrifter.</p>
           <h3>Våre samarbeidspartnere</h3>
-          <dl>
-            <div>
-              <dt><a href="https://arcticenergy.net/Nyheter/energistemmen-i-nord-norge">Arctic Energy Partners</a></dt>
-              <dd>Arctic Defence Partners samarbeider med søsternettverket Arctic Energy Partners. Nettverkets etablerte modell har bidratt til leverandøretableringer, industrielle samarbeid og økt verdiskaping i Nord-Norge.</dd>
-            </div>
-            <div>
-              <dt><a href="https://www.rappbomek.com/">Rapp Bomek</a></dt>
-              <dd>Rapp Bomek er en nordnorsk industribedrift med internasjonal virksomhet innen sikkerhets- og beskyttelsesløsninger. Selskapet utvikler og produserer sertifiserte løsninger for blant annet forsvar, kritisk infrastruktur, energi og maritim sektor.</dd>
-            </div>
-            <div>
-              <dt><a href="https://www.momek.no/">MOMEK Group</a></dt>
-              <dd>MOMEK er et nordnorsk industrikonsern med hovedkontor i Mo i Rana og virksomhet innen mekanisk produksjon, engineering, vedlikehold og industrielle tjenester. Konsernet leverer til blant annet forsvarsindustrien, energisektoren og prosessindustrien.</dd>
-            </div>
-          </dl>
+          <ul className="partner-list">
+            {partners.map(({ name, href, logo, darkBackground, description }) => (
+              <li key={name}>
+                <a className="partner-link" href={href}>
+                  <span className={darkBackground ? "member-logo member-logo-dark" : "member-logo"}>
+                    <Image src={logo} alt="" />
+                  </span>
+                  {name}
+                </a>
+                {description && <p>{description}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section id={sectionIds.contact} className="topics" tabIndex={-1}>
